@@ -33,6 +33,26 @@ export const AnimatedText = () => {
   const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
   const [displayText, setDisplayText] = useState(phrases[0]);
   const [isAnimating, setIsAnimating] = useState(false);
+  // Generate random characters for morphing effect
+
+  const handleNextPhrase = () => {
+    const nextPhrase = phrases[(currentPhraseIndex + 1) % phrases.length];
+
+    if (displayText.length > nextPhrase.length) {
+      const diff = displayText.length - nextPhrase.length;
+      const padded =
+        diff % 2 === 0
+          ? " ".repeat(diff / 2) + nextPhrase + " ".repeat(diff / 2)
+          : " ".repeat((diff + 1) / 2) +
+            nextPhrase +
+            " ".repeat((diff - 1) / 2);
+
+      return padded;
+    }
+
+    return nextPhrase;
+  };
+
 
   const getRandomChar = () => {
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -45,7 +65,7 @@ export const AnimatedText = () => {
 
     setIsAnimating(true);
 
-    const paddedPhrase = phrases[(currentPhraseIndex + 1) % phrases.length];
+    const paddedPhrase = handleNextPhrase();
 
     const maxLength = paddedPhrase.length;
     let morphingText = displayText.split("");
