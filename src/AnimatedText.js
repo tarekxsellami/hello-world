@@ -45,9 +45,9 @@ export const AnimatedText = () => {
 
     setIsAnimating(true);
 
-    const paddedPhrase = phrases[(currentPhraseIndex + 1) % phrases.length];
+    const nextPhrase = phrases[(currentPhraseIndex + 1) % phrases.length];
 
-    const maxLength = paddedPhrase.length;
+    const maxLength = nextPhrase.length;
     let morphingText = displayText.split("");
 
     while (morphingText.length < maxLength) {
@@ -56,7 +56,7 @@ export const AnimatedText = () => {
 
     for (let iteration = 0; iteration < 20; iteration++) {
       morphingText = morphingText.map((char, index) => {
-        const targetChar = paddedPhrase[index] || " ";
+        const targetChar = nextPhrase[index] || " ";
 
         if (char === targetChar) return char;
 
@@ -67,7 +67,7 @@ export const AnimatedText = () => {
       await new Promise((resolve) => setTimeout(resolve, 50));
     }
 
-    setDisplayText(paddedPhrase);
+    setDisplayText(nextPhrase);
     setCurrentPhraseIndex((prev) => (prev + 1) % displayText.length);
     setIsAnimating(false);
   };
